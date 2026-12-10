@@ -19,6 +19,7 @@ private struct IslandHost: View {
 
     var body: some View {
         IslandView(model: model, preferences: model.preferences, player: model.player, audio: model.audio,
+                   externalMedia: model.externalMedia,
                    appearance: state.appearance,
                    actions: actions, toggle: toggle, hover: hover, contentHeightChanged: contentHeightChanged,
                    compactLayoutChanged: compactLayoutChanged)

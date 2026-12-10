@@ -128,3 +128,11 @@
 "Apps playing audio" = "Ứng dụng đang phát âm thanh";
 "Other audio" = "Âm thanh khác";
 "Island options" = "Tùy chọn đảo";
+"Spotify and YouTube" = "Spotify và YouTube";
+"Connect" = "Kết nối";
+"Disconnect" = "Ngắt kết nối";
+"Connect %@" = "Kết nối %@";
+"Disconnect %@" = "Ngắt kết nối %@";
+"Open the source app before connecting it." = "Mở ứng dụng nguồn trước khi kết nối.";
+"Allow Isleline under System Settings → Privacy & Security → Automation, then try again." = "Cho phép Isleline trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tự động hóa, rồi thử lại.";
+"YouTube requires Allow JavaScript from Apple Events in Chrome’s View → Developer menu or in Safari → Settings → Developer." = "Để dùng YouTube, bật Allow JavaScript from Apple Events trong Chrome → View → Developer hoặc Safari → Settings → Developer.";

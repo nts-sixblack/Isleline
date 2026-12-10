@@ -23,7 +23,8 @@ struct ContentPage: View {
             navigate?(destination)
         }
         case .audio:
-            AudioPage(model: model, audio: model.audio, player: model.player, preferences: model.preferences) {
+            AudioPage(model: model, audio: model.audio, player: model.player, preferences: model.preferences,
+                      externalMedia: model.externalMedia) {
                 actions.importFiles(true)
             }
         case .focus: FocusPage(model: model, preferences: model.preferences)
@@ -170,12 +171,16 @@ struct AudioPage: View {
     @ObservedObject var audio: SystemAudio
     @ObservedObject var player: LocalPlayer
     @ObservedObject var preferences: Preferences
+    @ObservedObject var externalMedia: ExternalMedia
     var addFiles: () -> Void
 
     private var tracks: [ShelfStore.Entry] { model.items.filter(\.item.isAudio) }
 
     var body: some View {
         VStack(spacing: 10) {
+            if preferences.showNowPlaying, let playback = externalMedia.current {
+                ExternalPlaybackRow(playback: playback, externalMedia: externalMedia)
+            }
             if preferences.showNowPlaying, !audio.playingApps.isEmpty {
                 Card(tint: Ink.lilac) {
                     VStack(alignment: .leading, spacing: 6) {
@@ -260,6 +265,48 @@ struct AudioPage: View {
             }
             OutputCard(audio: audio)
         }
+    }
+}
+
+struct ExternalPlaybackRow: View {
+    let playback: ExternalPlayback
+    @ObservedObject var externalMedia: ExternalMedia
+
+    var body: some View {
+        Card(tint: Ink.lilac) {
+            HStack(spacing: 10) {
+                Image(systemName: "waveform")
+                    .foregroundStyle(Ink.lilac)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(playback.track.title)
+                        .font(.system(size: 13, weight: .semibold))
+                        .lineLimit(2)
+                    let detail = playback.track.detail
+                    Text(detail.isEmpty ? playback.source.name : "\(detail) · \(playback.source.name)")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Ink.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 5)
+                ExternalPlaybackButton(playback: playback, externalMedia: externalMedia)
+            }
+        }
+    }
+}
+
+struct ExternalPlaybackButton: View {
+    let playback: ExternalPlayback
+    @ObservedObject var externalMedia: ExternalMedia
+    var compact = false
+
+    var body: some View {
+        IconButton(symbol: playback.track.playing ? "pause.fill" : "play.fill",
+                   label: playback.track.playing ? String(localized: "Pause") : String(localized: "Play"),
+                   size: compact ? 24 : 32, color: Ink.lilac) {
+            externalMedia.toggle(playback)
+        }
+        .disabled(externalMedia.isControlling)
     }
 }
 

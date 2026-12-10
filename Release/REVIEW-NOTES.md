@@ -11,3 +11,5 @@ Suggested review steps
 5. In **Settings**, choose **Open at login** if you want to test the launch-on-login flow. Registration uses the public Service Management API and starts with the setting disabled. The app can be quit from the island’s context menu.
 
 No account or review credentials are required. Isleline uses App Sandbox. It has no advertising, in-app purchases, tracking, or backend service.
+
+The optional Spotify and YouTube connections use Apple Events to read playback titles locally and send Play/Pause to Spotify, Chrome, or Safari. Users connect each source separately in Settings and grant macOS Automation permission. Browser connections query playback only on YouTube player pages and require the browser’s Allow JavaScript from Apple Events setting. The sandbox entitlement lists these three bundle identifiers.

@@ -46,6 +46,7 @@ struct CompactIslandContent {
     let tint: Color
     var title: String? = nil
     var wideTitle = false
+    var playback: ExternalPlayback?
 
     @MainActor
     init(model: AppModel) {
@@ -61,6 +62,15 @@ struct CompactIslandContent {
             tint = Ink.lilac
             title = model.player.title
             wideTitle = true
+        } else if model.preferences.showNowPlaying,
+                  let external = model.externalMedia.current,
+                  external.track.playing || model.audio.playbackTitle == nil {
+            icon = .symbol("waveform")
+            detail = nil
+            tint = Ink.lilac
+            title = external.track.title
+            wideTitle = true
+            playback = external
         } else if model.preferences.showNowPlaying, let source = model.audio.playbackTitle {
             icon = .symbol("waveform")
             detail = nil
@@ -131,6 +141,7 @@ struct IslandView: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var player: LocalPlayer
     @ObservedObject var audio: SystemAudio
+    @ObservedObject var externalMedia: ExternalMedia
     let appearance: IslandAppearance
     let actions: IslandActions
     var toggle: () -> Void
@@ -212,14 +223,18 @@ struct IslandView: View {
         Button(action: toggle) {
             HStack(spacing: 0) {
                 Group {
-                    switch content.icon {
-                    case .symbol(let symbol):
-                        Image(systemName: symbol)
-                            .font(.system(size: 12, weight: .semibold))
-                    case .logo:
-                        Image("StatusGlyph").resizable().scaledToFit().frame(width: 16, height: 15)
-                    case nil:
+                    if content.playback != nil {
                         Color.clear
+                    } else {
+                        switch content.icon {
+                        case .symbol(let symbol):
+                            Image(systemName: symbol)
+                                .font(.system(size: 12, weight: .semibold))
+                        case .logo:
+                            Image("StatusGlyph").resizable().scaledToFit().frame(width: 16, height: 15)
+                        case nil:
+                            Color.clear
+                        }
                     }
                 }
                 .foregroundStyle(content.tint)
@@ -265,6 +280,12 @@ struct IslandView: View {
         .accessibilityLabel(Text("Open Isleline"))
         .accessibilityValue(Text([content.title, content.detail].compactMap { $0 }.joined(separator: " ")))
         .help(String(localized: "Open Isleline"))
+        .overlay(alignment: .leading) {
+            if let playback = content.playback {
+                ExternalPlaybackButton(playback: playback, externalMedia: externalMedia, compact: true)
+                    .frame(width: layout.leadingWidth)
+            }
+        }
     }
 
     private var expanded: some View {
@@ -305,7 +326,9 @@ struct IslandView: View {
 
     @ViewBuilder
     private var nowPlayingShortcut: some View {
-        if let title = player.playing ? player.title : audio.playbackTitle {
+        if !player.playing, let playback = externalMedia.current {
+            ExternalPlaybackRow(playback: playback, externalMedia: externalMedia)
+        } else if let title = player.playing ? player.title : audio.playbackTitle {
             Button {
                 model.page = .audio
             } label: {

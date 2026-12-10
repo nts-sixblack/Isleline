@@ -128,3 +128,11 @@
 "Apps playing audio" = "Apps playing audio";
 "Other audio" = "Other audio";
 "Island options" = "Island options";
+"Spotify and YouTube" = "Spotify and YouTube";
+"Connect" = "Connect";
+"Disconnect" = "Disconnect";
+"Connect %@" = "Connect %@";
+"Disconnect %@" = "Disconnect %@";
+"Open the source app before connecting it." = "Open the source app before connecting it.";
+"Allow Isleline under System Settings → Privacy & Security → Automation, then try again." = "Allow Isleline under System Settings → Privacy & Security → Automation, then try again.";
+"YouTube requires Allow JavaScript from Apple Events in Chrome’s View → Developer menu or in Safari → Settings → Developer." = "YouTube requires Allow JavaScript from Apple Events in Chrome’s View → Developer menu or in Safari → Settings → Developer.";

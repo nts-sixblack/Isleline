@@ -188,6 +188,7 @@ private struct PreviewDesktop: View {
             .position(x: 778, y: 630)
 
             IslandView(model: model, preferences: model.preferences, player: model.player, audio: model.audio,
+                       externalMedia: model.externalMedia,
                        appearance: IslandAppearance(expanded: true, expansion: 1, expandedHeight: islandHeight),
                        actions: actions, toggle: {}, hover: { _ in }, contentHeightChanged: { islandHeight = $0 })
                 .frame(width: IslandAppearance.regularExpandedWidth, height: islandHeight)

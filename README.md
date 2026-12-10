@@ -10,6 +10,12 @@ Isleline biến khu vực quanh tai thỏ thành một bảng điều khiển. T
 
 Trong **Cài đặt → Hiển thị tự động**, bạn có thể bật hoặc tắt âm thanh đang phát, hiệu ứng đổi âm lượng, thông báo đổi đầu ra và cảnh báo nguồn điện. Đảo hiển thị tên bài khi phát từ thư viện Isleline. Từ macOS 14.2, Isleline cũng có thể hiển thị tên ứng dụng đang xuất âm thanh qua Core Audio.
 
+### Spotify và YouTube trên Dynamic Island
+
+- Mở Spotify desktop, Google Chrome hoặc Safari. Trong **Cài đặt → Spotify và YouTube** của Isleline, chọn **Kết nối** cho nguồn phát rồi cấp quyền Tự động hóa khi macOS hỏi.
+- Với YouTube, bật **Allow JavaScript from Apple Events** trong **View → Developer** của Chrome, hoặc **Safari → Settings → Developer**. Safari có thể yêu cầu bật **Show features for web developers** trong **Settings → Advanced** trước.
+- Bật **Hiện âm thanh đang phát** để hiện tiêu đề cùng nút phát/tạm dừng. Island giữ bài hoặc video vừa tạm dừng khi nguồn phát vẫn còn mở. Chọn **Ngắt kết nối** để dừng đọc nguồn đó.
+
 Giao diện tiếng Việt và tiếng Anh theo ngôn ngữ ứng dụng trong macOS.
 
 ## Cài đặt trên máy Mac

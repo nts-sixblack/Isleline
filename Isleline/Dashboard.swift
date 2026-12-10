@@ -185,6 +185,7 @@ struct SettingsPage: View {
                     Toggle("Show battery percentage", isOn: $preferences.showCompactBattery)
                 }
             }
+            ExternalMediaSettings(media: model.externalMedia)
             Card(tint: Ink.lilac) {
                 VStack(alignment: .leading, spacing: 10) {
                     MetricHeader(symbol: "bolt", title: String(localized: "Startup"), tint: Ink.lilac)
@@ -234,6 +235,42 @@ struct SettingsPage: View {
         .onChange(of: preferences.workMinutes) { model.refreshDuration() }
         .onChange(of: preferences.restMinutes) { model.refreshDuration() }
         .onAppear { preferences.refreshLogin() }
+    }
+}
+
+private struct ExternalMediaSettings: View {
+    @ObservedObject var media: ExternalMedia
+
+    var body: some View {
+        Card(tint: Ink.lilac) {
+            VStack(alignment: .leading, spacing: 10) {
+                MetricHeader(symbol: "play.circle", title: String(localized: "Spotify and YouTube"), tint: Ink.lilac)
+                ForEach(ExternalMediaSource.allCases) { source in
+                    HStack {
+                        Text(source.name)
+                        Spacer()
+                        let connected = media.connected.contains(source)
+                        Button(connected ? String(localized: "Disconnect") : String(localized: "Connect")) {
+                            media.changeConnection(source)
+                        }
+                        .accessibilityLabel(Text(connected
+                            ? String(localized: "Disconnect \(source.name)")
+                            : String(localized: "Connect \(source.name)")))
+                        .disabled(media.pendingConnection != nil)
+                    }
+                }
+                Text("YouTube requires Allow JavaScript from Apple Events in Chrome’s View → Developer menu or in Safari → Settings → Developer.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Ink.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let message = media.connectionMessage {
+                    Text(message)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Ink.amber)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
     }
 }
 

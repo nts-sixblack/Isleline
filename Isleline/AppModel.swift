@@ -65,6 +65,7 @@ final class AppModel: ObservableObject {
     let preferences: Preferences
     let audio = SystemAudio()
     let player = LocalPlayer()
+    let externalMedia: ExternalMedia
     private let shelf: ShelfStore
     private let defaults: UserDefaults
     private let power = PowerMonitor()
@@ -90,6 +91,7 @@ final class AppModel: ObservableObject {
         self.defaults = defaults
         self.shelf = shelf
         preferences = Preferences(defaults)
+        externalMedia = ExternalMedia(defaults: defaults)
         let saved = defaults.data(forKey: "focusRun").flatMap { try? JSONDecoder().decode(FocusRun.self, from: $0) }
         let session = saved ?? FocusRun(seconds: preferences.workMinutes * 60)
         run = session
@@ -99,6 +101,7 @@ final class AppModel: ObservableObject {
     func start() {
         playbackPreference = preferences.$showNowPlaying.removeDuplicates().sink { [weak self] enabled in
             self?.audio.setPlaybackMonitoring(enabled)
+            self?.externalMedia.setEnabled(enabled)
         }
         audio.onExternalChange = { [weak self] route in
             guard let self, preferences.showHUD, let volume = route.volume else { return }
@@ -141,6 +144,7 @@ final class AppModel: ObservableObject {
         playbackPreference?.cancel()
         playbackPreference = nil
         dismissNotice?.cancel()
+        externalMedia.setEnabled(false)
         clock?.invalidate()
         clock = nil
         power.stop()
