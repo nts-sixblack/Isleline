@@ -1,44 +1,82 @@
-# Isleline cho macOS
+<p align="center">
+  <img src="Release/site/assets/icon.png" width="112" height="112" alt="Isleline app icon">
+</p>
 
-Isleline biến khu vực quanh tai thỏ thành một bảng điều khiển. Trên màn hình phẳng, ứng dụng hiện dưới thanh menu. Bấm vào đảo để mở hoặc thu gọn. Mở menu **…** trên đảo để vào bảng điều khiển, Cài đặt hoặc thoát.
+<h1 align="center">Isleline</h1>
 
-- **Hôm nay** hiển thị đồng hồ, ngày, trạng thái pin, nguồn sạc và âm lượng. Khi thiết bị âm thanh hỗ trợ, bạn có thể chỉnh âm lượng hoặc tắt tiếng.
-- **Âm thanh** phát tệp đã nhập, hiển thị tiêu đề và nghệ sĩ nếu có metadata, hỗ trợ tua, tạm dừng và chuyển bài. Các thiết bị có đầu ra cố định dùng nút chỉnh âm lượng riêng.
-- **Tập trung** có phiên làm việc, phiên nghỉ, ghi chú nhanh và thông báo tùy chọn khi hết giờ. Hẹn giờ dựa trên thời điểm kết thúc để giữ đúng tiến độ khi Mac ngủ.
-- **Khay tệp** nhận tệp từ Finder hoặc hộp thoại chọn tệp. Kéo bản sao ra ngoài, mở, lưu ở nơi khác hoặc xóa bản sao khỏi ứng dụng.
-- **Cài đặt** có vị trí hiển thị, tự mở khi rê chuột, tùy chọn toàn màn hình, thông báo âm lượng và tự chạy khi đăng nhập. Bật **Mở khi đăng nhập** sau khi đặt app trong thư mục Ứng dụng.
+<p align="center">Battery, audio, focus timers, and a file shelf at the top of your Mac.</p>
 
-Trong **Cài đặt → Hiển thị tự động**, bạn có thể bật hoặc tắt âm thanh đang phát, hiệu ứng đổi âm lượng, thông báo đổi đầu ra và cảnh báo nguồn điện. Đảo hiển thị tên bài khi phát từ thư viện Isleline. Từ macOS 14.2, Isleline cũng có thể hiển thị tên ứng dụng đang xuất âm thanh qua Core Audio.
+<p align="center">
+  <a href="https://github.com/nts-sixblack/Isleline/releases/latest"><strong>Download for macOS</strong></a> ·
+  <a href="docs/INSTALL.md">Installation</a> ·
+  <a href="docs/USAGE.md">User guide</a> ·
+  <a href="README.vi.md" lang="vi">Tiếng Việt</a>
+</p>
 
-### Spotify và YouTube trên Dynamic Island
+<p align="center">
+  <a href="https://github.com/nts-sixblack/Isleline/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nts-sixblack/Isleline/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-blue">
+  <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Universal-Apple%20silicon%20%2B%20Intel-blue">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
+</p>
 
-- Mở Spotify desktop, Google Chrome hoặc Safari. Trong **Cài đặt → Spotify và YouTube** của Isleline, chọn **Kết nối** cho nguồn phát rồi cấp quyền Tự động hóa khi macOS hỏi.
-- Với YouTube, bật **Allow JavaScript from Apple Events** trong **View → Developer** của Chrome, hoặc **Safari → Settings → Developer**. Safari có thể yêu cầu bật **Show features for web developers** trong **Settings → Advanced** trước.
-- Bật **Hiện âm thanh đang phát** để hiện tiêu đề cùng nút phát/tạm dừng. Island giữ bài hoặc video vừa tạm dừng khi nguồn phát vẫn còn mở. Chọn **Ngắt kết nối** để dừng đọc nguồn đó.
+![Isleline's expanded island above the Today dashboard, with battery and audio output controls](Release/site/assets/01-today.webp)
 
-Giao diện tiếng Việt và tiếng Anh theo ngôn ngữ ứng dụng trong macOS.
+Isleline is an open-source macOS utility that fits around the camera notch. On a display without a notch, it appears just below the menu bar. Click the island for quick controls, or open the dashboard for a larger view. The interface is available in English and Vietnamese.
 
-## Cài đặt trên máy Mac
+## Features
 
-1. Tải DMG từ [GitHub Releases](https://github.com/nts-sixblack/Isleline/releases/latest). Isleline hỗ trợ macOS 14 trở lên trên cả Apple silicon và Intel.
-2. Mở DMG và kéo Isleline vào thư mục **Applications**.
-3. Bản GitHub được ký ad hoc và chưa được Apple công chứng. Nếu macOS chặn app, hãy đối chiếu SHA-256 của tệp tải về với `SHA256SUMS.txt` trên trang phát hành, rồi chạy lệnh dưới đây và mở Isleline từ **Applications**.
+| Feature | What you can do |
+| --- | --- |
+| **Today** | See the date, time, battery and power source. Adjust or mute sound when your current audio device supports it. |
+| **Audio** | Add local audio files, seek, pause and skip tracks. Optionally show Spotify or YouTube titles and play or pause from the island. |
+| **Focus** | Start a focus or break timer, keep a quick note, and enable optional notifications. A running timer keeps its deadline while your Mac sleeps. |
+| **Shelf** | Drop files from Finder, open an imported copy, or drag or save a copy to another location. |
+| **Settings** | Pick a display, expand on hover, show the island in full screen, choose which activity appears, and open Isleline at login. |
+
+### Screenshots
+
+| Audio | Focus | Shelf |
+| --- | --- | --- |
+| ![Audio library and playback controls](Release/site/assets/02-audio.webp) | ![Focus timer and quick note](Release/site/assets/03-focus.webp) | ![File Shelf with example imports](Release/site/assets/04-shelf.webp) |
+
+[Full-size screenshots](Release/Screenshots/) · [Product and design](PRODUCT.md) · [Design system](DESIGN.md)
+
+## Install and get started
+
+1. Download the DMG from [GitHub Releases](https://github.com/nts-sixblack/Isleline/releases/latest). The Universal build runs on macOS 14 or later on Apple silicon and Intel. Xcode is only needed to build from source.
+2. Open the DMG and drag **Isleline** to **Applications**. The GitHub build is signed ad hoc and has no Apple notarization. Follow the [installation guide](docs/INSTALL.md) to verify the download and open the app if macOS asks for approval.
+3. Open Isleline. The dashboard opens on first launch. Use the island’s **…** menu for the dashboard, Settings and Quit.
+
+For Spotify desktop or YouTube in Chrome or Safari, connect the source in **Settings → Spotify and YouTube**. Each source requires macOS Automation permission. See the [media setup and troubleshooting guide](docs/USAGE.md#spotify-and-youtube) for the browser settings.
+
+## Privacy
+
+Isleline keeps imported files, notes, timer state and settings on your Mac. It uses App Sandbox and has no account, ads, analytics or in-app purchases. Spotify and YouTube connections are optional and use local Apple Events. [Privacy policy](docs/PRIVACY.md)
+
+## Build from source
+
+Install **Xcode 26.2 or later**, then open the shared Isleline scheme and press **⌘R**.
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/Isleline.app
+git clone https://github.com/nts-sixblack/Isleline.git
+cd Isleline
+open Isleline.xcodeproj
 ```
 
-## Build từ mã nguồn
+Run `Scripts/check.sh` for the domain, file storage, playback script and configuration checks. Run `Scripts/build-release.sh` to produce the Universal DMG, ZIP and checksums in `Build/dist/`. [Build and contribution guide](CONTRIBUTING.md)
 
-Mở [Isleline.xcodeproj](Isleline.xcodeproj) trong Xcode 26 và chọn **Run**, hoặc chạy từ Terminal.
+## Project layout
 
-```sh
-xcodebuild -project Isleline.xcodeproj -scheme Isleline -configuration Debug \
-  -destination 'platform=macOS' -derivedDataPath DerivedData build
-```
+| Path | Contents |
+| --- | --- |
+| [Isleline/](Isleline/) | AppKit island and dashboard windows, SwiftUI views, audio, power, timer and file storage |
+| [Config/](Config/) | Xcode build settings, app metadata, sandbox entitlements and publisher overrides |
+| [Scripts/](Scripts/) and [Tests/](Tests/) | Build, packaging and local checks |
+| [docs/](docs/) and [Release/](Release/) | User guides, install insert, support site, screenshots and App Store materials |
 
-Chạy `Scripts/build-release.sh` để tạo DMG, ZIP và tệp SHA-256 trong `Build/dist/`. GitHub Actions đóng gói và tạo bản phát hành khi đẩy tag khớp phiên bản ứng dụng, ví dụ `v1.0.0`.
+## Support and contributing
 
-Isleline dùng App Sandbox và không có SDK bên thứ ba, quảng cáo hay IAP. Xem [hồ sơ Mac App Store](Release/SUBMISSION.md) để ký, điền metadata và nộp duyệt.
+[Search or report an issue](https://github.com/nts-sixblack/Isleline/issues) · [Contribute](CONTRIBUTING.md) · [Release history](CHANGELOG.md) · [Mac App Store submission guide](Release/SUBMISSION.md)
 
-Chạy `Scripts/check.sh` từ Terminal trên macOS để kiểm tra hẹn giờ và các thao tác lưu tệp.
+Isleline is licensed under the [MIT License](LICENSE).

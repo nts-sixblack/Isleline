@@ -27,5 +27,5 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" --verify-tag --title "Isleline $RELEASE_TAG" \
-            --notes "Isleline for macOS 14 and later. The Universal build supports Apple silicon and Intel. See the README or the install guide inside the DMG for installation steps." \
+            --notes "Isleline for macOS 14 and later. The Universal build supports Apple silicon and Intel. Verify your download against SHA256SUMS.txt. See the [installation guide](https://github.com/nts-sixblack/Isleline/blob/main/docs/INSTALL.md) and the [changelog](https://github.com/nts-sixblack/Isleline/blob/main/CHANGELOG.md) for details." \
             Build/dist/*.dmg Build/dist/*.zip Build/dist/SHA256SUMS.txt

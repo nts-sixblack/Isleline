@@ -1,18 +1,34 @@
-Isleline requires macOS 14 or later and runs on Apple silicon and Intel.
+ISLELINE FOR MACOS
+macOS 14 or later · Apple silicon and Intel
 
-1. Open the DMG and drag Isleline to Applications.
-2. This GitHub build is ad hoc signed and has not been notarized by Apple.
-   If macOS blocks the app, verify the download against SHA256SUMS.txt on
-   the official Isleline GitHub release. Then open Terminal and run:
+1. Download the DMG and SHA256SUMS.txt from the same GitHub release:
+   https://github.com/nts-sixblack/Isleline/releases/latest
+2. In Terminal, run the command below with the downloaded file's path.
+   Compare the result to the DMG entry in SHA256SUMS.txt.
 
-   xattr -dr com.apple.quarantine /Applications/Isleline.app
+   shasum -a 256 ~/Downloads/Isleline-x.y.z.dmg
 
-3. Open Isleline from Applications.
+3. Drag Isleline to Applications, eject the DMG and open the installed app.
+4. The GitHub build is ad hoc signed and has no Apple notarization. If
+   macOS cannot verify the developer, go to System Settings > Privacy &
+   Security and choose Open Anyway for the verified copy.
 
-Isleline yêu cầu macOS 14 trở lên và hỗ trợ cả Apple silicon lẫn Intel.
+The dashboard opens on the first launch. Click the island at the top of
+your screen, or use its … menu for the dashboard, settings and quit.
 
-1. Mở DMG và kéo Isleline vào thư mục Applications (Ứng dụng).
-2. Bản GitHub được ký ad hoc và chưa được Apple công chứng. Nếu macOS
-   chặn app, hãy kiểm tra tệp tải về với SHA256SUMS.txt trên trang phát hành
-   chính thức của Isleline. Sau đó mở Terminal và chạy lệnh ở trên.
-3. Mở Isleline từ thư mục Applications.
+ISLELINE CHO MACOS
+macOS 14 trở lên · Apple silicon và Intel
+
+1. Tải DMG và SHA256SUMS.txt của cùng bản phát hành tại đường dẫn trên.
+2. Chạy lệnh ở trên với đường dẫn tệp DMG đã tải, rồi so sánh kết quả
+   với dòng của tệp DMG trong SHA256SUMS.txt.
+3. Kéo Isleline vào thư mục Ứng dụng, đẩy DMG ra rồi mở bản đã cài.
+4. Bản GitHub được ký ad hoc và chưa được Apple công chứng. Nếu macOS
+   không xác minh được nhà phát triển, vào Cài đặt hệ thống >
+   Quyền riêng tư & Bảo mật và chọn Vẫn mở cho bản đã kiểm tra.
+
+Bảng điều khiển xuất hiện ở lần đầu. Bấm đảo ở mép trên màn hình
+hoặc mở menu … trên đảo để vào bảng điều khiển, cài đặt hoặc thoát.
+
+Full install and troubleshooting guide / Hướng dẫn đầy đủ:
+https://github.com/nts-sixblack/Isleline/blob/main/docs/INSTALL.md

@@ -3,33 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isleline Support</title>
+  <meta name="description" content="Download Isleline, an open-source Mac utility for audio, battery, focus timers, and a file shelf.">
+  <title>Isleline for macOS</title>
+  <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="vi" href="vi.html">
 </head>
 <body>
 <main>
-  <nav aria-label="Pages"><a href="privacy.html">Privacy policy</a><a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
-  <h1>Isleline Support</h1>
-  <p>A camera notch utility for Macs running macOS 14 or later.</p>
-  <section>
-    <h2>Using Isleline</h2>
+  <nav aria-label="Pages">
+    <a href="#help">Support</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="https://github.com/nts-sixblack/Isleline">Source code</a>
+    <a href="vi.html" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </nav>
+  <header>
+    <img class="app-icon" src="assets/icon.png" width="80" height="80" alt="">
+    <h1>Isleline</h1>
+    <p class="intro">Battery, audio, focus timers, and a file shelf at the top of your Mac.</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/nts-sixblack/Isleline/releases/latest">Download for macOS</a>
+      <a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/INSTALL.md">Installation guide</a>
+    </div>
+    <p class="requirements">macOS 14 or later · Apple silicon and Intel</p>
+  </header>
+
+  <figure class="hero">
+    <a href="assets/01-today.webp"><img src="assets/01-today.webp" alt="The expanded island and Today dashboard on a Mac, showing battery and volume" width="1600" height="1000"></a>
+    <figcaption>Today shows the clock, battery and current audio output.</figcaption>
+  </figure>
+  <div class="gallery">
+    <figure>
+      <a href="assets/02-audio.webp"><img src="assets/02-audio.webp" alt="Audio library and playback controls" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Play local audio and connect Spotify desktop or YouTube.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/03-focus.webp"><img src="assets/03-focus.webp" alt="Focus timer and quick note" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Start a focus or break session and keep a quick note.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/04-shelf.webp"><img src="assets/04-shelf.webp" alt="Shelf with three example files" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Drop files into Shelf and drag or save copies when you need them.</figcaption>
+    </figure>
+  </div>
+
+  <section id="help">
+    <h2>Support</h2>
     <dl>
       <dt>Where is the island?</dt>
-      <dd>Click the island at the top of the display. On a display without a camera notch, the island appears just below the menu bar. Open the island’s … menu to access the dashboard or settings.</dd>
+      <dd>Look around the camera notch or just below the menu bar on a display without a notch. Click the island to expand it. Use its … menu for the dashboard and Settings. If you hid it, reopen Isleline from Finder or Spotlight and turn on Show the island.</dd>
+      <dt>How do I connect Spotify or YouTube?</dt>
+      <dd>Open the source app, connect it in Isleline’s Settings and grant macOS Automation permission. For YouTube, Chrome or Safari also needs Allow JavaScript from Apple Events. <a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/USAGE.md#spotify-and-youtube">Connection steps</a></dd>
       <dt>Why can’t I change the output volume?</dt>
-      <dd>Some audio devices handle their own volume. Use the device’s volume control when Isleline shows a fixed output.</dd>
-      <dt>How do I start Isleline at login?</dt>
-      <dd>Move Isleline to Applications and turn on Open at login in Settings. If macOS asks for approval, follow the link to Login Items.</dd>
-      <dt>What happens when I remove a file from the Shelf?</dt>
-      <dd>Isleline deletes its local copy. The original file and any copies you exported stay where you saved them.</dd>
+      <dd>Some audio devices control their own volume. Use the device’s controls when Isleline shows a fixed output.</dd>
+      <dt>How do I open Isleline at login?</dt>
+      <dd>Move it to Applications and turn on Open at login in Settings. If macOS asks for approval, follow the link to Login Items.</dd>
     </dl>
+    <p><a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/USAGE.md">User guide</a> · <a href="https://github.com/nts-sixblack/Isleline/issues">GitHub Issues</a></p>
+    <p>For a bug report, include the Isleline version from About, your macOS version and the steps to reproduce the issue.</p>
   </section>
-  <section>
-    <h2>Contact</h2>
-    <!-- Replace the contact address with the publisher’s real support email before hosting. -->
-    <p>Email <a href="mailto:support@your-domain.example">support@your-domain.example</a> with the macOS version and Isleline version shown in About.</p>
-  </section>
+  <footer><a href="https://github.com/nts-sixblack/Isleline/blob/main/LICENSE">MIT License</a> · <a href="privacy.html">Privacy policy</a></footer>
 </main>
 </body>
 </html>

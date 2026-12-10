@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run checks
+        run: Scripts/check.sh
+      - name: Build the Debug app
+        run: |
+          xcodebuild -project Isleline.xcodeproj -scheme Isleline -configuration Debug \
+            -destination 'platform=macOS' -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO build

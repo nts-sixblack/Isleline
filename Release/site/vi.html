@@ -3,33 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hỗ trợ Isleline</title>
+  <meta name="description" content="Tải Isleline, tiện ích mã nguồn mở cho Mac để xem pin, điều khiển âm thanh, hẹn giờ và cất tệp.">
+  <title>Isleline cho macOS</title>
+  <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="en" href="index.html">
 </head>
 <body>
 <main>
-  <nav aria-label="Các trang"><a href="privacy.html#vi">Chính sách quyền riêng tư</a><a href="index.html" hreflang="en" lang="en">English</a></nav>
-  <h1>Hỗ trợ Isleline</h1>
-  <p>Tiện ích tai thỏ cho máy Mac chạy macOS 14 trở lên.</p>
-  <section>
-    <h2>Sử dụng Isleline</h2>
+  <nav aria-label="Các trang">
+    <a href="#help">Hỗ trợ</a>
+    <a href="privacy.html#vi">Quyền riêng tư</a>
+    <a href="https://github.com/nts-sixblack/Isleline">Mã nguồn</a>
+    <a href="index.html" hreflang="en" lang="en">English</a>
+  </nav>
+  <header>
+    <img class="app-icon" src="assets/icon.png" width="80" height="80" alt="">
+    <h1>Isleline</h1>
+    <p class="intro">Xem pin, điều khiển âm thanh, hẹn giờ tập trung và cất tệp ngay ở mép trên màn hình Mac.</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/nts-sixblack/Isleline/releases/latest">Tải cho macOS</a>
+      <a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/INSTALL.md#ti%E1%BA%BFng-vi%E1%BB%87t">Hướng dẫn cài đặt</a>
+    </div>
+    <p class="requirements">macOS 14 trở lên · Apple silicon và Intel</p>
+  </header>
+
+  <figure class="hero">
+    <a href="assets/01-today.webp"><img src="assets/01-today.webp" alt="Đảo và trang Hôm nay trên máy Mac hiển thị pin và âm lượng" width="1600" height="1000"></a>
+    <figcaption>Hôm nay hiển thị đồng hồ, trạng thái pin và đầu ra âm thanh.</figcaption>
+  </figure>
+  <div class="gallery">
+    <figure>
+      <a href="assets/02-audio.webp"><img src="assets/02-audio.webp" alt="Thư viện âm thanh và các nút điều khiển" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Phát tệp trên máy hoặc kết nối Spotify desktop và YouTube.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/03-focus.webp"><img src="assets/03-focus.webp" alt="Hẹn giờ tập trung và ghi chú nhanh" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Hẹn giờ tập trung hoặc nghỉ và giữ ghi chú nhanh.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/04-shelf.webp"><img src="assets/04-shelf.webp" alt="Khay tệp hiển thị ba tệp mẫu" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Thả tệp vào Khay rồi kéo hoặc lưu bản sao khi cần.</figcaption>
+    </figure>
+  </div>
+
+  <section id="help">
+    <h2>Hỗ trợ</h2>
     <dl>
       <dt>Đảo ở đâu?</dt>
-      <dd>Bấm vào đảo ở đầu màn hình. Trên màn hình không có tai thỏ, đảo hiện ngay bên dưới thanh menu. Mở menu … trên đảo để vào bảng điều khiển hoặc cài đặt.</dd>
+      <dd>Tìm quanh tai thỏ hoặc ngay dưới thanh menu trên màn hình phẳng. Bấm đảo để mở rộng hoặc dùng menu … để vào bảng điều khiển và Cài đặt. Nếu đã ẩn đảo, mở lại Isleline từ Finder hoặc Spotlight, rồi bật Hiển thị đảo.</dd>
+      <dt>Làm sao kết nối Spotify hoặc YouTube?</dt>
+      <dd>Mở ứng dụng nguồn, chọn Kết nối trong Cài đặt của Isleline rồi cấp quyền Tự động hóa. Để dùng YouTube, bật thêm Allow JavaScript from Apple Events trong Chrome hoặc Safari. <a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/USAGE.md#spotify-v%C3%A0-youtube">Các bước kết nối</a></dd>
       <dt>Vì sao tôi không chỉnh được âm lượng đầu ra?</dt>
       <dd>Một số thiết bị tự quản lý âm lượng. Hãy chỉnh trên thiết bị khi Isleline báo đầu ra có mức âm lượng cố định.</dd>
       <dt>Làm sao để tự mở Isleline khi đăng nhập?</dt>
-      <dd>Chuyển Isleline vào thư mục Ứng dụng và bật Mở khi đăng nhập trong Cài đặt. Nếu macOS yêu cầu phê duyệt, mở Mục đăng nhập để bật quyền.</dd>
-      <dt>Khi xóa tệp khỏi Khay thì điều gì xảy ra?</dt>
-      <dd>Isleline xóa bản sao trong ứng dụng. Tệp gốc và những bản sao bạn đã lưu vẫn ở chỗ cũ.</dd>
+      <dd>Chuyển Isleline vào thư mục Ứng dụng và bật Mở khi đăng nhập trong Cài đặt. Nếu macOS yêu cầu phê duyệt, mở Mục đăng nhập để cấp quyền.</dd>
     </dl>
+    <p><a href="https://github.com/nts-sixblack/Isleline/blob/main/docs/USAGE.md#ti%E1%BA%BFng-vi%E1%BB%87t">Hướng dẫn sử dụng</a> · <a href="https://github.com/nts-sixblack/Isleline/issues">Báo lỗi qua GitHub</a></p>
+    <p>Khi báo lỗi, gửi kèm phiên bản Isleline trong mục Giới thiệu, phiên bản macOS và các bước tái hiện sự cố.</p>
   </section>
-  <section>
-    <h2>Liên hệ</h2>
-    <!-- Điền email hỗ trợ thật của nhà phát hành trước khi đăng trang. -->
-    <p>Gửi mô tả sự cố, phiên bản macOS và phiên bản Isleline trong mục Giới thiệu tới <a href="mailto:support@your-domain.example">support@your-domain.example</a>.</p>
-  </section>
+  <footer><a href="https://github.com/nts-sixblack/Isleline/blob/main/LICENSE">Giấy phép MIT</a> · <a href="privacy.html#vi">Quyền riêng tư</a></footer>
 </main>
 </body>
 </html>
