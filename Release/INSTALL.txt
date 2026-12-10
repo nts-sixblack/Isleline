@@ -1,0 +1,18 @@
+Isleline requires macOS 14 or later and runs on Apple silicon and Intel.
+
+1. Open the DMG and drag Isleline to Applications.
+2. This GitHub build is ad hoc signed and has not been notarized by Apple.
+   If macOS blocks the app, verify the download against SHA256SUMS.txt on
+   the official Isleline GitHub release. Then open Terminal and run:
+
+   xattr -dr com.apple.quarantine /Applications/Isleline.app
+
+3. Open Isleline from Applications.
+
+Isleline yêu cầu macOS 14 trở lên và hỗ trợ cả Apple silicon lẫn Intel.
+
+1. Mở DMG và kéo Isleline vào thư mục Applications (Ứng dụng).
+2. Bản GitHub được ký ad hoc và chưa được Apple công chứng. Nếu macOS
+   chặn app, hãy kiểm tra tệp tải về với SHA256SUMS.txt trên trang phát hành
+   chính thức của Isleline. Sau đó mở Terminal và chạy lệnh ở trên.
+3. Mở Isleline từ thư mục Applications.

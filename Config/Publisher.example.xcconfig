@@ -1,0 +1,7 @@
+// Copy to Publisher.xcconfig and fill in your Apple Developer details.
+DEVELOPMENT_TEAM = YOURTEAMID
+PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.isleline
+ISLELINE_COPYRIGHT = Copyright © 2026 Your Publisher
+// Compose https URLs with the separator to avoid xcconfig's comment syntax.
+ISLELINE_PRIVACY_URL = https:$(ISLELINE_URL_SEPARATOR)$(ISLELINE_URL_SEPARATOR)your-domain.example/isleline/privacy.html
+ISLELINE_SUPPORT_URL = https:$(ISLELINE_URL_SEPARATOR)$(ISLELINE_URL_SEPARATOR)your-domain.example/isleline/

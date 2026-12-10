@@ -1,0 +1,7 @@
+.DS_Store
+DerivedData/
+Build/
+*.xcarchive
+xcuserdata/
+*.xcuserstate
+Config/Publisher.xcconfig

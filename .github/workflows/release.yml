@@ -1,0 +1,31 @@
+name: Release Isleline
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run checks
+        run: Scripts/check.sh
+      - name: Build Universal macOS packages
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: Scripts/build-release.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" --verify-tag --title "Isleline $RELEASE_TAG" \
+            --notes "Isleline for macOS 14 and later. The Universal build supports Apple silicon and Intel. See the README or the install guide inside the DMG for installation steps." \
+            Build/dist/*.dmg Build/dist/*.zip Build/dist/SHA256SUMS.txt
